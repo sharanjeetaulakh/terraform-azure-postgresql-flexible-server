@@ -1,3 +1,5 @@
+# PostgreSQL Flexible Server
+
 resource "azurerm_postgresql_flexible_server" "postgresql-flexible" {
   for_each = var.pgsql
 
@@ -10,16 +12,19 @@ resource "azurerm_postgresql_flexible_server" "postgresql-flexible" {
   administrator_login    = each.value.administrator_login
   administrator_password = each.value.administrator_password
 
-  zone        = each.value.zone
-  storage_mb  = each.value.storage_mb
+  zone         = each.value.zone
+  storage_mb   = each.value.storage_mb
   storage_tier = each.value.storage_tier
-  sku_name    = each.value.sku_name
+  sku_name     = each.value.sku_name
 }
-# Allow public access from Azure services
+
+# PostgreSQL Firewall Rule - Allow Azure Services
 
 resource "azurerm_postgresql_flexible_server_firewall_rule" "allow_azure_services" {
-  name             = each.value.name
-  server_id        = azurerm_postgresql_flexible_server.postgres.id
+  for_each = var.pgsql
+
+  name             = each.value.firewall_rule_name
+  server_id        = azurerm_postgresql_flexible_server.postgresql-flexible[each.key].id
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
 }
