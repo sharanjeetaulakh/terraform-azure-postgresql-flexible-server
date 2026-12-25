@@ -1,2 +1,1 @@
-variable "rgs" {}
 variable "pgsql" {} 

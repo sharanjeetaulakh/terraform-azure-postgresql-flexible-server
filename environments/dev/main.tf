@@ -1,8 +1,4 @@
-module "rg" {
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-resource-group.git//modules/azurerm_resource_group?ref=main"
-  rgs    = var.rgs
-}
 module "postgresql" {
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-postgresql-flexible-server.git//modules/azurerm_postgresql?ref=main"
+  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-postgresql-flexible-server.git"
   postgresql = var.postgresql
 }
