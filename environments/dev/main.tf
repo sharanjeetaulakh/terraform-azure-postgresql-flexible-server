@@ -3,6 +3,6 @@ module "rg" {
   rgs    = var.rgs
 }
 module "postgresql" {
-  source = "../../modules/azurerm_postgresql"
-  pgsql  = var.pgsql
+  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-postgresql-flexible-server.git//modules/azurerm_postgresql?ref=main"
+  postgresql = var.postgresql
 }
