@@ -1,4 +1,4 @@
 module "postgresql" {
-  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-postgresql-flexible-server.git//modules/azurerm_postgresql?ref=main"
+  source = "git::https://github.com/sharanjeetaulakh/terraform-azure-postgresql-flexible-server.git"
   pgsql = var.pgsql
 }
