@@ -28,3 +28,12 @@ resource "azurerm_postgresql_flexible_server_firewall_rule" "allow_azure_service
   start_ip_address = "0.0.0.0"
   end_ip_address   = "0.0.0.0"
 }
+# PostgreSQL Server Configuration
+
+resource "azurerm_postgresql_flexible_server_configuration" "extensions" {
+  for_each = var.pgsql
+
+  name      = each.value.extension_configuration_name
+  server_id = azurerm_postgresql_flexible_server.postgresql-flexible[each.key].id
+  value     = each.value.extensions
+}
