@@ -15,3 +15,11 @@ resource "azurerm_postgresql_flexible_server" "postgresql-flexible" {
   storage_tier = each.value.storage_tier
   sku_name    = each.value.sku_name
 }
+# Allow public access from Azure services
+
+resource "azurerm_postgresql_flexible_server_firewall_rule" "allow_azure_services" {
+  name             = each.value.name
+  server_id        = azurerm_postgresql_flexible_server.postgres.id
+  start_ip_address = "0.0.0.0"
+  end_ip_address   = "0.0.0.0"
+}
